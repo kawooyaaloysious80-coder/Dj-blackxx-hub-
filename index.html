@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>DJ BLACKXX HUB · underground mixtapes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0a0a0f; color: #e0e0e0; line-height: 1.5; }
+        :root { --bg-card: #121217; --border-dim: #2a2a30; --accent: #e03a3a; --accent-hover: #c02a2a; --text-muted: #9a9aa5; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+        header { background: #0a0a0f; border-bottom: 1px solid var(--border-dim); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); background: rgba(10,10,15,0.95); }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; flex-wrap: wrap; gap: 1rem; }
+        .logo { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; background: linear-gradient(135deg, #fff, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; cursor: pointer; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 500; transition: 0.2s; cursor: pointer; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+        .btn { background: var(--accent); border: none; padding: 0.5rem 1.2rem; border-radius: 30px; font-weight: 600; font-size: 0.85rem; color: white; cursor: pointer; transition: 0.2s; }
+        .btn-outline { background: transparent; border: 1px solid var(--border-dim); color: #e0e0e0; }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+        .hero { text-align: center; padding: 3rem 1rem 4rem; border-bottom: 1px solid var(--border-dim); }
+        .hero h1 { font-size: 2.6rem; font-weight: 800; margin-bottom: 1rem; }
+        .hero p { color: var(--text-muted); max-width: 550px; margin: 0 auto 1.8rem; }
+        .section-header { display: flex; justify-content: space-between; align-items: baseline; margin: 2rem 0 1rem; border-bottom: 1px solid var(--border-dim); padding-bottom: 0.5rem; }
+        .section-title { font-size: 1.4rem; font-weight: 700; }
+        .mixtape-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .mixtape-card { background: var(--bg-card); border-radius: 16px; padding: 1rem; border: 1px solid var(--border-dim); transition: 0.2s; }
+        .mixtape-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+        .mixtape-title { font-weight: 700; font-size: 1rem; margin-bottom: 0.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .mixtape-dj { font-size: 0.75rem; color: var(--accent); margin-bottom: 0.6rem; display: flex; justify-content: space-between; align-items: center; }
+        .dj-name-link { cursor: pointer; text-decoration: none; color: var(--accent); font-weight: 500; }
+        .dj-name-link:hover { text-decoration: underline; }
+        .follow-dj-btn { background: none; border: none; color: var(--text-muted); font-size: 0.7rem; cursor: pointer; }
+        .follow-dj-btn.following { color: var(--accent); }
+        audio { width: 100%; border-radius: 30px; margin: 0.5rem 0; height: 36px; }
+        .actions { display: flex; justify-content: space-between; margin: 0.5rem 0 0.3rem; }
+        .like-btn, .comment-toggle { background: none; border: none; color: var(--text-muted); font-size: 0.8rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+        .like-btn.liked { color: #ff4d4d; }
+        .comments-section { margin-top: 0.6rem; border-top: 1px solid var(--border-dim); padding-top: 0.5rem; display: none; }
+        .comments-section.show { display: block; }
+        .comment-list { max-height: 100px; overflow-y: auto; font-size: 0.7rem; margin: 5px 0; list-style: none; }
+        .comment-list li { background: #1c1c24; margin: 3px 0; padding: 3px 6px; border-radius: 12px; }
+        .comment-input { display: flex; gap: 6px; margin-top: 5px; }
+        .comment-input input { flex: 1; background: #1c1c24; border: 1px solid var(--border-dim); border-radius: 30px; padding: 5px 10px; color: white; font-size: 0.75rem; }
+        .upload-form { background: var(--bg-card); border-radius: 20px; padding: 1.5rem; margin: 2rem 0; border: 1px solid var(--border-dim); }
+        .upload-form input, .upload-form textarea, .upload-form select { width: 100%; padding: 10px; margin: 8px 0; background: #1c1c24; border: 1px solid var(--border-dim); border-radius: 12px; color: white; }
+        .dj-list { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0; }
+        .dj-card { background: var(--bg-card); border-radius: 20px; padding: 1rem; width: 150px; text-align: center; border: 1px solid var(--border-dim); cursor: pointer; transition: 0.2s; }
+        .dj-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .admin-panel { background: #111116; border-radius: 20px; padding: 1.5rem; margin: 2rem 0; border: 1px solid var(--border-dim); }
+        .pending-item { background: #1a1a22; margin: 1rem 0; padding: 0.8rem; border-radius: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; }
+        footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border-dim); margin-top: 3rem; font-size: 0.7rem; color: var(--text-muted); }
+        .back-link { margin: 1rem 0; display: inline-block; cursor: pointer; color: var(--accent); }
+        @media (max-width: 700px) { .container { padding: 0 1rem; } .hero h1 { font-size: 2rem; } }
+    </style>
+</head>
+<body>
+<header>
+    <nav>
+        <div class="logo" id="logoHome">🎧 DJ BLACKXX HUB</div>
+        <div class="nav-links">
+            <a data-nav="home">Home</a>
+            <a data-nav="trending">Trending</a>
+            <a data-nav="upload">Upload</a>
+            <a data-nav="djs">DJs</a>
+            <button id="adminToggleBtn" class="btn-outline btn" style="padding:0.3rem 1rem;">Admin</button>
+        </div>
+    </nav>
+</header>
+<main class="container" id="app">
+    <!-- HOME section -->
+    <div id="homeSection">
+        <div class="hero">
+            <h1>underground frequencies</h1>
+            <p>Stream raw mixtapes, follow the community, upload your own sound. Every track is human‑approved.</p>
+            <button class="btn" id="heroUploadBtn">Upload your mix →</button>
+        </div>
+        <div class="section-header"><div class="section-title">🌟 featured mix</div></div>
+        <div id="featuredGrid" class="mixtape-grid"></div>
+        <div class="section-header"><div class="section-title">🔥 fresh this week</div></div>
+        <div id="homeLatestGrid" class="mixtape-grid"></div>
+    </div>
+
+    <!-- TRENDING section -->
+    <div id="trendingSection" style="display: none;">
+        <div class="section-header"><div class="section-title"><i class="fas fa-chart-line"></i> most liked this month</div></div>
+        <div id="trendingGrid" class="mixtape-grid"></div>
+    </div>
+
+    <!-- UPLOAD section -->
+    <div id="uploadSection" style="display: none;">
+        <div class="upload-form">
+            <h3>📤 submit your mixtape</h3>
+            <input type="text" id="mixTitle" placeholder="Mixtape title *">
+            <input type="text" id="mixDj" placeholder="Your DJ name *">
+            <input type="url" id="mixAudioUrl" placeholder="MP3 / audio URL * (use any public test link)">
+            <textarea id="mixDesc" placeholder="Description / tracklist (optional)"></textarea>
+            <select id="mixGenre"><option>Hip Hop</option><option>House</option><option>Amapiano</option><option>Afrobeats</option><option>Drill</option><option>Electronic</option></select>
+            <button class="btn" id="submitMixtapeBtn">request upload →</button>
+        </div>
+    </div>
+
+    <!-- DJS section (directory) -->
+    <div id="djsSection" style="display: none;">
+        <div class="section-header"><div class="section-title"><i class="fas fa-users"></i> DJ directory</div></div>
+        <div id="djDirectoryList" class="dj-list"></div>
+    </div>
+
+    <!-- DJ PROFILE section (individual DJ's mixtapes) -->
+    <div id="djProfileSection" style="display: none;">
+        <div class="back-link" id="backToDjs"><i class="fas fa-arrow-left"></i> Back to DJs</div>
+        <div class="section-header"><div class="section-title" id="djProfileName"></div></div>
+        <div id="djProfileGrid" class="mixtape-grid"></div>
+    </div>
+
+    <!-- ADMIN panel -->
+    <div id="adminPanel" style="display: none;" class="admin-panel">
+        <h3>⚙️ pending mixtapes</h3>
+        <div id="pendingList"></div>
+    </div>
+</main>
+<footer>
+    <p>© 2026 · DJ BLACKXX HUB · all rights reserved</p>
+    <button id="showAdminFooter" style="background:none; border:none; color:var(--accent); cursor:pointer; margin-top:6px; font-size:0.7rem;">admin panel</button>
+</footer>
+
+<script>
+    let mixtapes = [];
+    let users = [];
+    let currentUser = "listener_" + Math.floor(Math.random()*10000);
+    let currentDJProfile = null; // stores dj name whose profile is open
+
+    function loadData() {
+        const stored = localStorage.getItem("djblackxxhub_data");
+        if(stored) {
+            const data = JSON.parse(stored);
+            mixtapes = data.mixtapes || [];
+            users = data.users || [];
+        } else {
+            mixtapes = [
+                { id: "1", title: "MIDNIGHT BASS", dj: "DJ SPECTR", audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3", genre: "Hip Hop", likes: 142, comments: [{user:"basshead",text:"🔥"}], status: "approved", date: Date.now() - 86400000, plays: 340 },
+                { id: "2", title: "AFRO VIBES", dj: "DJ KAYTRA", audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3", genre: "Afrobeats", likes: 98, comments: [], status: "approved", date: Date.now() - 172800000, plays: 210 },
+                { id: "3", title: "DEEP GROOVE", dj: "NIGHTCRWLR", audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3", genre: "House", likes: 76, comments: [], status: "approved", date: Date.now() - 259200000, plays: 180 }
+            ];
+            users = [
+                { id: "u1", name: "DJ SPECTR", followedDJs: [] },
+                { id: "u2", name: "DJ KAYTRA", followedDJs: [] },
+                { id: "u3", name: "NIGHTCRWLR", followedDJs: [] }
+            ];
+        }
+        saveData();
+        renderAll();
+    }
+    function saveData() { localStorage.setItem("djblackxxhub_data", JSON.stringify({ mixtapes, users })); }
+    function getCurrentUserObj() {
+        let u = users.find(u => u.id === currentUser);
+        if(!u) { u = { id: currentUser, name: currentUser, followedDJs: [] }; users.push(u); saveData(); }
+        return u;
+    }
+    function toggleLike(mixId) {
+        const mix = mixtapes.find(m => m.id === mixId);
+        if(mix) { mix.likes = (mix.likes||0) + (mix.likedByUser ? -1 : 1); mix.likedByUser = !mix.likedByUser; saveData(); renderAll(); }
+    }
+    function followDJ(djName) {
+        const user = getCurrentUserObj();
+        if(user.followedDJs.includes(djName)) user.followedDJs = user.followedDJs.filter(n => n !== djName);
+        else user.followedDJs.push(djName);
+        saveData(); renderAll();
+    }
+    function addComment(mixId, txt) {
+        const mix = mixtapes.find(m => m.id === mixId);
+        if(mix && txt.trim()) { if(!mix.comments) mix.comments = []; mix.comments.push({ user: currentUser.slice(0,6), text: txt.trim() }); saveData(); renderAll(); }
+    }
+    function submitNew(title, dj, url, genre, desc) {
+        if(!title || !dj || !url) return alert("Title, DJ name and audio URL required");
+        mixtapes.unshift({ id: Date.now().toString(), title, dj, audioUrl: url, genre, description: desc, likes: 0, comments: [], plays: 0, status: "pending", date: Date.now() });
+        saveData(); alert("✅ Submitted for admin review."); renderAll(); showSection("upload"); // stay on upload
+    }
+    function approve(id) { let m = mixtapes.find(m => m.id === id); if(m && m.status === "pending") { m.status = "approved"; saveData(); renderAll(); } }
+    function reject(id) { mixtapes = mixtapes.filter(m => m.id !== id); saveData(); renderAll(); }
+
+    function renderAll() {
+        const approved = mixtapes.filter(m => m.status === "approved");
+        const featured = [...approved].sort((a,b) => (b.likes||0)-(a.likes||0)).slice(0,1);
+        const homeLatest = [...approved].sort((a,b) => b.date - a.date).slice(0,4);
+        const trending = [...approved].sort((a,b) => (b.likes||0)-(a.likes||0)).slice(0,6);
+        renderGrid("featuredGrid", featured);
+        renderGrid("homeLatestGrid", homeLatest);
+        renderGrid("trendingGrid", trending);
+        renderDJDirectory();
+        renderAdminPanel();
+        if(currentDJProfile) {
+            const djMixes = approved.filter(m => m.dj === currentDJProfile);
+            document.getElementById("djProfileName").innerHTML = `<i class="fas fa-headphones"></i> ${escapeHtml(currentDJProfile)} · all mixtapes`;
+            renderGrid("djProfileGrid", djMixes);
+        }
+    }
+
+    function renderGrid(containerId, mixes) {
+        const container = document.getElementById(containerId);
+        if(!container) return;
+        if(mixes.length === 0) { container.innerHTML = "<p style='text-align:center; color:#777'>No mixtapes yet — upload the first!</p>"; return; }
+        container.innerHTML = mixes.map(mix => `
+            <div class="mixtape-card">
+                <div class="mixtape-title">${escapeHtml(mix.title)}</div>
+                <div class="mixtape-dj">
+                    <span class="dj-name-link" data-dj="${escapeHtml(mix.dj)}"><i class="fas fa-user"></i> ${escapeHtml(mix.dj)}</span>
+                    <button class="follow-dj-btn" data-dj="${escapeHtml(mix.dj)}"><i class="fas fa-plus-circle"></i> Follow</button>
+                </div>
+                <audio controls src="${escapeHtml(mix.audioUrl)}" preload="metadata"></audio>
+                <div class="actions">
+                    <button class="like-btn" data-id="${mix.id}"><i class="fas fa-heart"></i> ${mix.likes || 0}</button>
+                    <button class="comment-toggle" data-id="${mix.id}"><i class="fas fa-comment"></i> ${(mix.comments?.length || 0)}</button>
+                </div>
+                <div class="comments-section" id="comments-${mix.id}">
+                    <ul class="comment-list">${(mix.comments || []).map(c => `<li><strong>${escapeHtml(c.user)}</strong> ${escapeHtml(c.text)}</li>`).join('')}</ul>
+                    <div class="comment-input">
+                        <input type="text" placeholder="Add a comment..." id="commentInput-${mix.id}">
+                        <button class="btn-outline btn" data-addcomment="${mix.id}" style="padding:0.2rem 0.8rem;">Post</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        attachEventsToContainer(container);
+    }
+
+    function attachEventsToContainer(container) {
+        container.querySelectorAll(".like-btn").forEach(btn => btn.onclick = () => toggleLike(btn.getAttribute("data-id")));
+        container.querySelectorAll(".comment-toggle").forEach(btn => btn.onclick = () => document.getElementById(`comments-${btn.getAttribute("data-id")}`)?.classList.toggle("show"));
+        container.querySelectorAll("[data-addcomment]").forEach(btn => btn.onclick = () => { let id = btn.getAttribute("data-addcomment"); let inp = document.getElementById(`commentInput-${id}`); if(inp?.value.trim()) addComment(id, inp.value); if(inp) inp.value = ""; });
+        container.querySelectorAll(".follow-dj-btn").forEach(btn => btn.onclick = () => followDJ(btn.getAttribute("data-dj")));
+        container.querySelectorAll(".dj-name-link").forEach(link => link.onclick = () => showDJProfile(link.getAttribute("data-dj")));
+    }
+
+    function renderDJDirectory() {
+        const unique = [...new Set(mixtapes.filter(m => m.status === "approved").map(m => m.dj))];
+        const container = document.getElementById("djDirectoryList");
+        if(!container) return;
+        const userObj = getCurrentUserObj();
+        container.innerHTML = unique.map(dj => `
+            <div class="dj-card" data-dj="${escapeHtml(dj)}">
+                <i class="fas fa-headphones" style="font-size:1.8rem; color:var(--accent);"></i>
+                <h4 style="margin:6px 0;">${escapeHtml(dj)}</h4>
+                <button class="follow-dj-btn" data-dj="${escapeHtml(dj)}">${userObj.followedDJs.includes(dj) ? 'Following ✓' : 'Follow'}</button>
+            </div>
+        `).join('');
+        container.querySelectorAll(".dj-card").forEach(card => card.addEventListener("click", (e) => { if(!e.target.classList.contains("follow-dj-btn")) showDJProfile(card.getAttribute("data-dj")); }));
+        container.querySelectorAll(".follow-dj-btn").forEach(btn => btn.onclick = (e) => { e.stopPropagation(); followDJ(btn.getAttribute("data-dj")); });
+    }
+
+    function renderAdminPanel() {
+        const pending = mixtapes.filter(m => m.status === "pending");
+        const container = document.getElementById("pendingList");
+        if(!container) return;
+        if(pending.length === 0) { container.innerHTML = "<p>✨ No pending mixtapes.</p>"; return; }
+        container.innerHTML = pending.map(m => `<div class="pending-item"><div><strong>${escapeHtml(m.title)}</strong> by ${escapeHtml(m.dj)}</div><div><button class="btn" data-approve="${m.id}">Approve</button> <button class="btn-outline" data-reject="${m.id}">Reject</button></div></div>`).join('');
+        document.querySelectorAll("[data-approve]").forEach(btn => btn.onclick = () => approve(btn.getAttribute("data-approve")));
+        document.querySelectorAll("[data-reject]").forEach(btn => btn.onclick = () => reject(btn.getAttribute("data-reject")));
+    }
+
+    function showDJProfile(djName) {
+        currentDJProfile = djName;
+        // Hide all main sections, show profile section
+        document.getElementById("homeSection").style.display = "none";
+        document.getElementById("trendingSection").style.display = "none";
+        document.getElementById("uploadSection").style.display = "none";
+        document.getElementById("djsSection").style.display = "none";
+        document.getElementById("djProfileSection").style.display = "block";
+        document.getElementById("adminPanel").style.display = "none";
+        // Render the profile grid
+        const approved = mixtapes.filter(m => m.status === "approved");
+        const djMixes = approved.filter(m => m.dj === djName);
+        document.getElementById("djProfileName").innerHTML = `<i class="fas fa-headphones"></i> ${escapeHtml(djName)} · all mixtapes`;
+        renderGrid("djProfileGrid", djMixes);
+    }
+
+    function showSection(section) {
+        currentDJProfile = null;
+        document.getElementById("homeSection").style.display = section === "home" ? "block" : "none";
+        document.getElementById("trendingSection").style.display = section === "trending" ? "block" : "none";
+        document.getElementById("uploadSection").style.display = section === "upload" ? "block" : "none";
+        document.getElementById("djsSection").style.display = section === "djs" ? "block" : "none";
+        document.getElementById("djProfileSection").style.display = "none";
+        document.getElementById("adminPanel").style.display = "none";
+        document.querySelectorAll(".nav-links a").forEach(a => a.classList.remove("active"));
+        docum
